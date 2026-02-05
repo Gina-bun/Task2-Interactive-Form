@@ -2,6 +2,9 @@ const showButton = document.querySelectorAll(".show-btn");
 const phoneInput = document.getElementById("phone")
 const phoneError = document.querySelector(".phone-error")
 const passwordInput = document.querySelectorAll(".password-input")
+const firstPasswordInput = document.querySelectorAll(".password-input")[0]
+const secondPasswordInput = document.querySelectorAll(".password-input")[1]
+const confirmPasswordError = secondPasswordInput.nextElementSibling.nextElementSibling
 
 // show/hide toggle for form password
 showButton.forEach((button) => {
@@ -47,4 +50,15 @@ passwordInput.forEach((input) => {
             passwordError.classList.add('strong-password')
         }
     })
+})
+
+//check if passwords match
+secondPasswordInput.addEventListener("input", () => {
+    if(secondPasswordInput.value !== firstPasswordInput.value) {
+        confirmPasswordError.textContent = "Passwords do not match"
+    }
+    else{
+        confirmPasswordError.textContent = "Passwords match!"
+         confirmPasswordError.style.color = "green"
+    }
 })
