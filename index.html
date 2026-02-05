@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Interactive Form</title>
 </head>
 <body>
@@ -18,7 +19,13 @@
         </div>
         <div>
             <label for="">Phone Number</label>
-            <input type="tel">
+            <input 
+            type="tel"
+            id="phone"
+            placeholder="Eg:0342627789"
+            pattern="[0-9]{10,15}"
+            >
+            <small class="error phone-error">Enter valid phone number</small>
         </div>
         <div>
             <label for="">Password</label>
