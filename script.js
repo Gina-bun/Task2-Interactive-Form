@@ -1,6 +1,7 @@
 const showButton = document.querySelectorAll(".show-btn");
 const phoneInput = document.getElementById("phone")
 const phoneError = document.querySelector(".phone-error")
+const passwordInput = document.querySelectorAll(".password-input")
 
 // show/hide toggle for form password
 showButton.forEach((button) => {
@@ -8,9 +9,9 @@ showButton.forEach((button) => {
     const passwordInput = button.previousElementSibling;
 
     if (passwordInput.type === "password") {
-      passwordInput.type ="text";
+      passwordInput.type ="text"
     } else {
-      passwordInput.type = "password";
+      passwordInput.type = "password"
     }
   });
 });
@@ -22,4 +23,28 @@ phoneInput.addEventListener("input", () => {
     }else {
         phoneError.style.display = "inline"
     }
+})
+
+//Checking password strength
+passwordInput.forEach((input) => {
+    const passwordError = input.nextElementSibling.nextElementSibling
+
+    input.addEventListener("input", () => {
+        const password = input.value;
+        
+        if(password.length === 0){
+            passwordError.textContent = ""
+        }
+        else if(password.length < 8){
+            passwordError.textContent = "Password must be at least 8 charcters long"
+        }
+        else if(!/[A-Z]/.test(password)){
+            passwordError.textContent = "Add at least one uppercase letter"
+        }else if(!/[0-9]/.test(password)){
+            passwordError.textContent = "Add at least one number"
+        }else{
+            passwordError.textContent = "Strong password"
+            passwordError.classList.add('strong-password')
+        }
+    })
 })
