@@ -1,10 +1,34 @@
-const showButton = document.querySelectorAll(".show-btn");
+const showButton = document.querySelectorAll(".show-btn")
+const emailInput = document.querySelector(".email-input")
+const emailError = document.querySelector(".email-error")
 const phoneInput = document.getElementById("phone")
 const phoneError = document.querySelector(".phone-error")
 const passwordInput = document.querySelectorAll(".password-input")
 const firstPasswordInput = document.querySelectorAll(".password-input")[0]
 const secondPasswordInput = document.querySelectorAll(".password-input")[1]
 const confirmPasswordError = secondPasswordInput.nextElementSibling.nextElementSibling
+
+//validation for email
+emailInput.addEventListener("input", () => {
+    const value = emailInput.value.trim();
+
+    if(value === ""){
+        emailError.style.display = "none"
+    }
+    else if(!emailInput.validity.valid) {
+        emailError.textContent = "Enter a valid email"
+    }
+   
+})
+
+//Checking phone number validity
+phoneInput.addEventListener("input", () => {
+    if(!phoneInput.validity.patternMismatch) {
+        phoneError.style.display = "none"
+    }else {
+        phoneError.style.display = "inline"
+    }
+})
 
 // show/hide toggle for form password
 showButton.forEach((button) => {
@@ -19,14 +43,7 @@ showButton.forEach((button) => {
   });
 });
 
-//Checking phone number validity
-phoneInput.addEventListener("input", () => {
-    if(!phoneInput.validity.patternMismatch) {
-        phoneError.style.display = "none"
-    }else {
-        phoneError.style.display = "inline"
-    }
-})
+
 
 //Checking password strength
 passwordInput.forEach((input) => {
