@@ -87,28 +87,30 @@ input[type="email"]:focus:invalid {
     display: none;
 }
 
-.strong-password{
-    color: green;
-}
 
-.weak-password-input:focus{
-    border:2px solid red;
-}
-
-.strong-password-input:focus{
-    border:2px solid green;
-}
-
-/* confirm password styles */
-.passwords-matched:focus{
-    border: 2px solid green;
-}
-
-.passwords-unmatched:focus{
-    border: 2px solid red;
-}
 
 .submit-btn{
     padding: .5em 0;
     border-radius: 4px;
 }
+
+.weak-password-input{
+    border: 2px solid #2a231f;
+}
+
+.strong-password-input{
+    border: 2px solid #2a231f;
+}
+
+.weak-password-input:focus-within{
+    border: 2px solid red;
+}
+
+.strong-password-input:focus-within{
+    border: 2px solid green;
+}
+
+.strong-password{
+    color: green;
+}
+
