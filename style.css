@@ -1,3 +1,26 @@
+input {
+    padding: 8px;
+    border: 2px solid #2a231f;
+    border-radius: 4px;
+    outline: none;
+}
+
+input:focus {
+    border: 2px solid blue;
+    box-shadow: 0 0 0 1px rgba(79, 70, 220, 0.2);
+}
+
+.email-input:focus:valid,
+.phone-input:focus:valid
+ {
+    border-color: green;
+}
+
+input[type="tel"]:focus:invalid,
+input[type="email"]:focus:invalid {
+    border:2px solid red ;
+}
+
 .error{
     color: red;
 }
@@ -8,4 +31,21 @@
 
 .strong-password{
     color: green;
+}
+
+.weak-password-input:focus{
+    border:2px solid red;
+}
+
+.strong-password-input:focus{
+    border:2px solid green;
+}
+
+/* confirm password styles */
+.passwords-matched:focus{
+    border: 2px solid green;
+}
+
+.passwords-unmatched:focus{
+    border: 2px solid red;
 }
