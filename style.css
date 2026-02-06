@@ -94,13 +94,12 @@ input[type="email"]:focus:invalid {
     border-radius: 4px;
 }
 
-.weak-password-input{
+.weak-password-input,
+.strong-password-input,
+.passwords-match{
     border: 2px solid #2a231f;
 }
 
-.strong-password-input{
-    border: 2px solid #2a231f;
-}
 
 .weak-password-input:focus-within{
     border: 2px solid red;
@@ -113,4 +112,21 @@ input[type="email"]:focus:invalid {
 .strong-password{
     color: green;
 }
+
+.passwords-match-border:focus-within{
+    border: 2px solid green;
+}
+
+.passwords-match-msg{
+    color: green;
+}
+
+.passwords-unmatch-border:focus-within{
+    border: 2px solid red;
+}
+
+.passwords-unmatch-msg{
+    color: red;
+}
+
 

@@ -5,10 +5,15 @@ const phoneInput = document.getElementById("phone");
 const phoneError = document.querySelector(".phone-error");
 const passwordArea = document.querySelectorAll(".password-container");
 const passwordInputBox = document.querySelectorAll(".password-input-item");
-const passwordInput = document.querySelectorAll(".password-input");
+const passwordInputs = document.querySelectorAll(".password-input");
+const firstPasswordInput = passwordInputs[0]
+const secondPasswordInput = passwordInputs[1]
 const passwordError = document.querySelectorAll(".password-error");
 const firstPasswordError = passwordError[0];
-const confirmPasswordError = passwordArea[1];
+const confirmPasswordError = secondPasswordInput.parentElement.nextElementSibling;
+const confirmPasswordInput = passwordInputs[1]
+
+console.log(confirmPasswordError)
 
 //validation for email
 emailInput.addEventListener("focus", () => {
@@ -56,7 +61,7 @@ showButton.forEach((button) => {
 });
 
 //Checking password strength
-passwordInput.forEach((input) => {
+passwordInputs.forEach((input) => {
   const errorMessage = input.parentElement.nextElementSibling;
 
   input.addEventListener("input", () => {
@@ -89,9 +94,32 @@ passwordInput.forEach((input) => {
     }
     else{
         errorMessage.textContent = "strong password!";
-        errorMessage.classList.add("strong-password")
-        inputContainer.classList.add("strong-password-input")
+        errorMessage.classList.add("strong-password");
+        inputContainer.classList.add("strong-password-input");
     }
 
   });
 });
+
+//Confirm password logic
+confirmPasswordInput.addEventListener('input', () => {
+    const firstValue = firstPasswordInput.value;
+    const confirmValue = confirmPasswordInput.value;
+    const confirmInputBox = passwordInputBox[1]
+
+    confirmPasswordError.classList.remove("passwords-unmatch-msg")
+    confirmInputBox.classList.remove("passwords-unmatch-border")
+    confirmPasswordError.classList.remove("passwords-match-msg")
+    confirmInputBox.classList.remove("passwords-match")
+
+    if(firstValue !== confirmValue){
+        confirmPasswordError.textContent = "Passwords don't match"
+        confirmPasswordError.classList.add("passwords-unmatch-msg")
+        confirmInputBox.classList.add("passwords-unmatch-border")
+    }else{
+        confirmPasswordError.textContent = "Passwords match!"
+        confirmPasswordError.classList.add("passwords-match-msg")
+        confirmInputBox.classList.add("passwords-match-border")
+    }
+
+})
