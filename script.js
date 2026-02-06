@@ -10,11 +10,19 @@ const confirmPasswordError = secondPasswordInput.nextElementSibling.nextElementS
 
 
 //validation for email
+emailInput.addEventListener("focus", () => {
+    const value = emailInput.value.trim();
+
+    if(value === ""){
+        emailError.textContent = "Email is required"
+    }
+})
+
 emailInput.addEventListener("input", () => {
     const value = emailInput.value.trim();
 
     if(value === ""){
-        emailError.style.display = "none"
+        emailError.textContent = "Email is required"
     }
     else if(!emailInput.validity.valid) {
         emailError.textContent = "Enter a valid email"

@@ -5,16 +5,12 @@ input {
     outline: none;
 }
 
-input:focus {
-    border: 2px solid blue;
-    box-shadow: 0 0 0 1px rgba(79, 70, 220, 0.2);
-}
-
 .email-input:focus:valid,
 .phone-input:focus:valid
  {
     border-color: green;
 }
+
 
 input[type="tel"]:focus:invalid,
 input[type="email"]:focus:invalid {
