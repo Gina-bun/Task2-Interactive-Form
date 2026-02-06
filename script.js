@@ -52,10 +52,10 @@ showButton.forEach((button) => {
 
     if (passwordInput.type === "password") {
       passwordInput.type = "text";
-      button.textContent = "hide";
+      button.textContent = "🙈";
     } else {
       passwordInput.type = "password";
-      button.textContent = "show";
+      button.textContent = "🙉";
     }
   });
 });
@@ -112,7 +112,7 @@ confirmPasswordInput.addEventListener('input', () => {
     confirmPasswordError.classList.remove("passwords-match-msg")
     confirmInputBox.classList.remove("passwords-match")
 
-    if(firstValue !== confirmValue){
+    if(confirmValue !== firstValue){
         confirmPasswordError.textContent = "Passwords don't match"
         confirmPasswordError.classList.add("passwords-unmatch-msg")
         confirmInputBox.classList.add("passwords-unmatch-border")
