@@ -1,24 +1,40 @@
 body{
     background-color: rgb(240, 195, 179);
+    background-color: #c8defc;
+    display: grid;
+    font-family: sans-serif;
 }
+
 h1{
     text-align: center;
 }
 
+.chibi-img{
+    width: 50px;
+    position: absolute;
+    top: 5%;
+    right: 20%;
+}
+
 .container{
     display: flex;
+    width: 55%;
     justify-content: center;
+     border: 1px solid #000;
+    border-radius: 8px;
+    margin: auto;
+    padding: 1.5em;
+    background-color: #f5efff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.297);
 }
 
 form{
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 1em;
-    border: 1px solid #000;
-    border-radius: 8px;
-    width: 50vw;
+    width: 75%;
     height: fit-content;
     justify-content: center;
-    padding: 1.5em;
 }
 
 form h2{
@@ -37,7 +53,7 @@ form h2{
     margin-top: 4px;
 }
 
-input {
+input{
     padding: 8px;
     border: 2px solid #2a231f;
     border-radius: 4px;
@@ -47,25 +63,26 @@ input {
 }
 
 .password-input-item{
-   display: flex;
-   align-items: center;
-   border: 2px solid #2a231f;
-   border-radius: 4px;
+    display: flex;
+   border: 2px solid #3d3c3b;
+    border-radius: 4px;
+
    background-color: #fff;
 }
 
 .password-input-item input{
    border: none;
-   padding: 8px;
    flex: 1;
+   background-color: #fff;
 }
 
 .show-btn{
-    padding: 0 8px;
-    height: 100;
+    font-size: 1.1em;
+    padding: 1.9px 0;
+    width: 40px;
     border: none;
     margin-right: 1px;
-    cursor: pointer;
+    background-color: #f8e7fc;
 }
 
 .password-area{
@@ -85,6 +102,8 @@ input[type="email"]:focus:invalid {
     border:2px solid red ;
 }
 
+
+
 .error{
     color: red;
 }
@@ -93,28 +112,48 @@ input[type="email"]:focus:invalid {
     display: none;
 }
 
+
+
+.submit-btn{
+border: none;
+    padding: .8em 0;
+    border-radius: 4px;
+    background-color: #eabaf6;
+}
+
+.weak-password-input,
+.strong-password-input,
+.passwords-match{
+    border: 2px solid #2a231f;
+}
+
+
+.weak-password-input:focus-within{
+    border: 2px solid red;
+}
+
+.strong-password-input:focus-within{
+    border: 2px solid green;
+}
+
 .strong-password{
     color: green;
 }
 
-.weak-password-input:focus{
-    border:2px solid red;
-}
-
-.strong-password-input:focus{
-    border:2px solid green;
-}
-
-/* confirm password styles */
-.passwords-matched:focus{
+.passwords-match-border:focus-within{
     border: 2px solid green;
 }
 
-.passwords-unmatched:focus{
+.passwords-match-msg{
+    color: green;
+}
+
+.passwords-unmatch-border:focus-within{
     border: 2px solid red;
 }
 
-.submit-btn{
-    padding: .5em 0;
-    border-radius: 4px;
+.passwords-unmatch-msg{
+    color: red;
 }
+
+
