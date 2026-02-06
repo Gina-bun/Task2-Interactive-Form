@@ -49,7 +49,7 @@ phoneInput.addEventListener("input", () => {
 // show/hide toggle for form password
 showButton.forEach((button) => {
   button.addEventListener("click", () => {
-    const passwordInputBox = button.previousElementSibling;
+    const passwordInput = button.previousElementSibling;
     if (passwordInput.type === "password") {
       passwordInput.type = "text";
       button.textContent = "🙈";
