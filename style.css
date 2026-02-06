@@ -31,7 +31,7 @@ h1{
 form{
     display: flex;
     flex-direction: column;
-    gap: 1em;
+    gap: 1.5em;
     width: 75%;
     height: fit-content;
     justify-content: center;
@@ -45,12 +45,13 @@ form h2{
 .field-item{
     display: flex;
     flex-direction: column;
-    min-height: 60px;
+    height: 60px;
 }
 
-.field-item div small{
+.field-item small{
     display: block;
     margin-top: 4px;
+    min-height: 1em;
 }
 
 input{
@@ -90,6 +91,19 @@ input{
     flex-direction: column;
 }
 
+.phone-input,
+.email-input{
+    padding: 11px;
+}
+
+.phone-input{
+    border: 2px solid #2a231f;
+}
+
+.phone-input:focus{
+    border: 2px solid #2a231f;
+}
+
 .email-input:focus:valid,
 .phone-input:focus:valid
  {
@@ -116,7 +130,7 @@ input[type="email"]:focus:invalid {
 
 .submit-btn{
 border: none;
-    padding: .8em 0;
+    padding: .9em 0;
     border-radius: 4px;
     background-color: #eabaf6;
 }
@@ -156,4 +170,18 @@ border: none;
     color: red;
 }
 
+@media (min-width: 1024px){
+    .container{
+    width: 33%;
+ 
+}
 
+.chibi-img{
+    width: 50px;
+    position: absolute;
+    top: 5%;
+    right: 33%;
+}
+
+
+}
