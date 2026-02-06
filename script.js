@@ -18,6 +18,9 @@ emailInput.addEventListener("input", () => {
     else if(!emailInput.validity.valid) {
         emailError.textContent = "Enter a valid email"
     }
+    else if(emailInput.validity.valid){
+        emailError.style.display = "none"
+    }
    
 })
 
