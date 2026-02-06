@@ -8,16 +8,28 @@
   </head>
   <body>
     <h1>Interactive Form</h1>
+    <img class="chibi-img" src="./pup.png" alt="chibi puppy hanging on top of form">
     <div class="container">
       <form action="">
         <h2>Create a new account</h2>
         <div class="field-item">
           <label for="">Name</label>
-          <input class="name-input" type="text" required />
+          <input 
+          class="name-input" 
+          type="text" 
+          placeholder="Joana Mensah"
+          value="Joana Mensah"
+          required
+           />
         </div>
         <div class="field-item">
           <label for="">Email</label>
-          <input class="email-input" type="email" required />
+          <input 
+          class="email-input" 
+          type="email" 
+          placeholder="eg:joanamensah@gmail.com"
+          required
+           />
           <small class="error email-error"></small>
         </div>
         <div class="field-item">
@@ -26,7 +38,7 @@
             type="tel"
             id="phone"
             class="phone-input"
-            placeholder="Eg:0342627789"
+            placeholder="eg:0342627789"
             pattern="[0-9]{10,15}"
           />
           <small class="error phone-error">Enter valid phone number</small>

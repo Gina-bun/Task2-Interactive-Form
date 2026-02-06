@@ -2,10 +2,18 @@ body{
     background-color: rgb(240, 195, 179);
     background-color: #c8defc;
     display: grid;
+    font-family: sans-serif;
 }
 
 h1{
     text-align: center;
+}
+
+.chibi-img{
+    width: 50px;
+    position: absolute;
+    top: 5%;
+    right: 20%;
 }
 
 .container{
@@ -89,6 +97,8 @@ input[type="tel"]:focus:invalid,
 input[type="email"]:focus:invalid {
     border:2px solid red ;
 }
+
+
 
 .error{
     color: red;
