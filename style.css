@@ -24,20 +24,17 @@ form{
 form h2{
     margin: 0;
     text-align: center;
-    padding: 0;
 }
 
 .field-item{
     display: flex;
     flex-direction: column;
-}
-
-.field-item{
-    height: 60px;
+    min-height: 60px;
 }
 
 .field-item div small{
-    display: inline-block;
+    display: block;
+    margin-top: 4px;
 }
 
 input {
@@ -45,25 +42,35 @@ input {
     border: 2px solid #2a231f;
     border-radius: 4px;
     outline: none;
+    flex: 1;
+    min-width: 200px;
 }
 
 .password-input-item{
+   display: flex;
+   align-items: center;
    border: 2px solid #2a231f;
-    border-radius: 4px;
+   border-radius: 4px;
    background-color: #fff;
 }
 
 .password-input-item input{
    border: none;
-   background-color: #fff;
+   padding: 8px;
+   flex: 1;
 }
 
 .show-btn{
-    padding: 8px 0;
-    width: 40px;
+    padding: 0 8px;
+    height: 100;
     border: none;
     margin-right: 1px;
+    cursor: pointer;
+}
 
+.password-area{
+    display: flex;
+    flex-direction: column;
 }
 
 .email-input:focus:valid,
@@ -80,7 +87,6 @@ input[type="email"]:focus:invalid {
 
 .error{
     color: red;
-    margin-top: 4px
 }
 
 .phone-error{

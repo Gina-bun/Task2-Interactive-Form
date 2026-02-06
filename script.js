@@ -3,10 +3,13 @@ const emailInput = document.querySelector(".email-input")
 const emailError = document.querySelector(".email-error")
 const phoneInput = document.getElementById("phone")
 const phoneError = document.querySelector(".phone-error")
+const passwordInputBox = document.querySelectorAll(".password-input-item")
 const passwordInput = document.querySelectorAll(".password-input")
-const firstPasswordInput = document.querySelectorAll(".password-input")[0]
-const secondPasswordInput = document.querySelectorAll(".password-input")[1]
-const confirmPasswordError = secondPasswordInput.nextElementSibling.nextElementSibling
+const firstpasswordInputBox = passwordInputBox[0]
+const secondpasswordInputBox = passwordInputBox[1]
+const confirmPasswordError = secondpasswordInputBox.nextElementSibling
+
+console.log(passwordInputBox)
 
 
 //validation for email
@@ -45,13 +48,13 @@ phoneInput.addEventListener("input", () => {
 // show/hide toggle for form password
 showButton.forEach((button) => {
   button.addEventListener("click", () => {
-    const passwordInput = button.previousElementSibling;
+    const passwordInputBox = button.previousElementSibling;
 
-    if (passwordInput.type === "password") {
-      passwordInput.type ="text"
+    if (passwordInputBox.type === "password") {
+      passwordInputBox.type ="text"
       button.textContent = "hide"
     } else {
-      passwordInput.type = "password"
+      passwordInputBox.type = "password"
       button.textContent = "show"
     }
   });
@@ -60,16 +63,16 @@ showButton.forEach((button) => {
 
 
 //Checking password strength
-passwordInput.forEach((input) => {
-    const passwordError = input.nextElementSibling.nextElementSibling
+passwordInputBox.forEach((input) => {
+    const passwordError = input.nextElementSibling
 
     input.addEventListener("input", () => {
-        const password = input.value;
+        const password = passwordInput.value;
 
         //reset the classes
         input.classList.remove("weak-password-input")
         input.classList.remove("strong-password-input")
-        passwordError.classList.remove("strong-password-input")
+        passwordError.classList.remove("strong-password")
         passwordError.textContent = ""
 
         if(password.length === 0){
@@ -103,14 +106,14 @@ passwordInput.forEach((input) => {
 })
 
 //check if passwords match
-secondPasswordInput.addEventListener("input", () => {
+secondpasswordInputBox.addEventListener("input", () => {
+    const firstValue = firstpasswordInputBox.value
+    const secondValue = secondpasswordInputBox.value
+    
     //reset classes
-    secondPasswordInput.classList.remove('passwords-unmatched')
-    secondPasswordInput.classList.remove('passwords-matched')
+    secondpasswordInputBox.classList.remove('passwords-unmatched')
+    secondpasswordInputBox.classList.remove('passwords-matched')
     confirmPasswordError.textContent = ""
-
-    const firstValue = firstPasswordInput.value
-    const secondValue = secondPasswordInput.value
 
     //if input is empty
     if (secondValue.length === 0){
@@ -120,11 +123,11 @@ secondPasswordInput.addEventListener("input", () => {
     if(secondValue !== firstValue) {
         confirmPasswordError.textContent = "Passwords do not match"
         confirmPasswordError.style.color = "red"
-        secondPasswordInput.classList.add('passwords-unmatched')
+        secondpasswordInputBox.classList.add('passwords-unmatched')
     }
     else{
         confirmPasswordError.textContent = "Passwords match!"
          confirmPasswordError.style.color = "green"
-         secondPasswordInput.classList.add('passwords-matched')
+         secondpasswordInputBox.classList.add('passwords-matched')
     }
 })
