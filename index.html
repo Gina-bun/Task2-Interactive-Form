@@ -1,52 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Interactive Form</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Interactive Form</h1>
-    <form action="">
-        <div>
-            <label for="">Name</label>
-            <input class="name-input" type="text" required>
+    <div class="container">
+      <form action="">
+        <h2>Create a new account</h2>
+        <div class="field-item">
+          <label for="">Name</label>
+          <input class="name-input" type="text" required />
         </div>
-        <div>
-            <label for="">Email</label>
-            <input class="email-input" type="email" required>
-            <small class="error email-error"></small>
+        <div class="field-item">
+          <label for="">Email</label>
+          <input class="email-input" type="email" required />
+          <small class="error email-error"></small>
         </div>
-        <div>
-            <label for="">Phone Number</label>
-            <input 
+        <div class="field-item">
+          <label for="">Phone Number</label>
+          <input
             type="tel"
             id="phone"
             placeholder="Eg:0342627789"
             pattern="[0-9]{10,15}"
-            >
-            <small class="error phone-error">Enter valid phone number</small>
+          />
+          <small class="error phone-error">Enter valid phone number</small>
         </div>
-        <div>
-            <label for="">Password</label>
-             <div>
-                 <input class="password-input" type="password" required>
-                 <button type="button" class="show-btn">show</button>
-                 <small class="error password-error"></small>
+        <div class="field-item">
+          <label for="">Password</label>
+          <div>
+            <div class="password-input-item">
+              <input class="password-input" type="password" required />
+              <button type="button" class="show-btn">show</button>
             </div>
+            <small class="error password-error"></small>
+          </div>
         </div>
-        <div>
-            <label for="">Confirm Password</label>
-            <div>
-                 <input class="password-input" type="password" required>
-                 <button  type="button" class="show-btn">show</button>
-                 <small class="error password-error"></small>
+        <div class="field-item">
+          <label for="">Confirm Password</label>
+          <div>
+            <div class="password-input-item">
+              <input class="password-input" type="password" required />
+              <button type="button" class="show-btn">show</button>
             </div>
+
+            <small class="error password-error"></small>
+          </div>
         </div>
-        <button type="submit">Sign up</button>
-    </form>
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+    </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

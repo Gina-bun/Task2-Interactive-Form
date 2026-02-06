@@ -1,8 +1,69 @@
+body{
+    background-color: rgb(240, 195, 179);
+}
+h1{
+    text-align: center;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+}
+
+form{
+    display: grid;
+    gap: 1em;
+    border: 1px solid #000;
+    border-radius: 8px;
+    width: 50vw;
+    height: fit-content;
+    justify-content: center;
+    padding: 1.5em;
+}
+
+form h2{
+    margin: 0;
+    text-align: center;
+    padding: 0;
+}
+
+.field-item{
+    display: flex;
+    flex-direction: column;
+}
+
+.field-item{
+    height: 60px;
+}
+
+.field-item div small{
+    display: inline-block;
+}
+
 input {
     padding: 8px;
     border: 2px solid #2a231f;
     border-radius: 4px;
     outline: none;
+}
+
+.password-input-item{
+   border: 2px solid #2a231f;
+    border-radius: 4px;
+   background-color: #fff;
+}
+
+.password-input-item input{
+   border: none;
+   background-color: #fff;
+}
+
+.show-btn{
+    padding: 8px 0;
+    width: 40px;
+    border: none;
+    margin-right: 1px;
+
 }
 
 .email-input:focus:valid,
@@ -19,6 +80,7 @@ input[type="email"]:focus:invalid {
 
 .error{
     color: red;
+    margin-top: 4px
 }
 
 .phone-error{
@@ -44,4 +106,9 @@ input[type="email"]:focus:invalid {
 
 .passwords-unmatched:focus{
     border: 2px solid red;
+}
+
+.submit-btn{
+    padding: .5em 0;
+    border-radius: 4px;
 }
