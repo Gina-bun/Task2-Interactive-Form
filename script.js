@@ -10,7 +10,7 @@ const firstPasswordInput = passwordInputs[0]
 const secondPasswordInput = passwordInputs[1]
 const passwordError = document.querySelectorAll(".password-error");
 const firstPasswordError = passwordError[0];
-const confirmPasswordError = secondPasswordInput.parentElement.nextElementSibling;
+const confirmPasswordError = passwordError[1]
 const confirmPasswordInput = passwordInputs[1]
 
 
@@ -33,6 +33,7 @@ emailInput.addEventListener("input", () => {
   } else if (!emailInput.validity.valid) {
     emailError.textContent = "Enter a valid email";
   } else if (emailInput.validity.valid) {
+    emailError.textContent = ""
     emailError.style.display = "none";
   }
 });
@@ -41,8 +42,10 @@ emailInput.addEventListener("input", () => {
 phoneInput.addEventListener("input", () => {
   if (!phoneInput.validity.patternMismatch) {
     phoneError.style.display = "none";
+    phoneError.textContent = ""
   } else {
     phoneError.style.display = "inline";
+    phoneError.textContent = "Enter valid phone number"
   }
 });
 
@@ -88,7 +91,7 @@ passwordInputs.forEach((input) => {
         errorMessage.textContent = "Add a number to strengthen password";
         inputContainer.classList.add("weak-password-input")
     }
-    else if(!/[^a-zA-Z0-9)]/.test(value)){
+    else if(!/[^a-zA-Z0-9]/.test(value)){
         errorMessage.textContent = "Add a symbol to strengthen password";
         inputContainer.classList.add("weak-password-input")
     }
